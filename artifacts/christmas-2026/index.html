@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas 2026</title>
+<style>
+  :root{
+    --paper:#f6f2e7;
+    --paper-edge:#efeade;
+    --ink:#191712;
+    --ink-soft:#6a6354;
+    --rule:#d6cdb6;
+    --rule-soft:#e4dcc8;
+    --accent:#7a2c25;
+    --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:1.5;
+    font-variant-numeric:tabular-nums lining-nums;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:#7a2c2522;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .sheet{max-width:960px;margin:0 auto;padding:56px 40px 8px}
+
+  /* masthead */
+  .masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:40px}
+  h1{font-size:clamp(34px,5vw,52px);line-height:1.02;margin:0;font-weight:400;
+     letter-spacing:-0.022em;text-wrap:balance}
+  .deck{margin:14px 0 0;max-width:46ch;color:var(--ink-soft);font-size:15px;font-style:italic}
+  .tally{text-align:right;font-size:13px;color:var(--ink-soft);white-space:nowrap;padding-top:8px}
+  .tally b{display:block;font-size:26px;font-weight:400;color:var(--ink);line-height:1.1}
+  .rule-set{margin:26px 0 0}
+  .rule-set hr{border:0;margin:0}
+  .rule-set hr:first-child{border-top:2px solid var(--ink);transform-origin:left;
+    animation:draw .7s cubic-bezier(.16,1,.3,1) both}
+  .rule-set hr:last-child{border-top:1px solid var(--ink);margin-top:3px}
+  @keyframes draw{from{transform:scaleX(.02);opacity:.2}to{transform:scaleX(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.rule-set hr:first-child{animation:none}}
+
+  /* sections */
+  section{margin-top:52px}
+  h2{font-size:23px;font-weight:400;margin:0;letter-spacing:-0.012em;display:flex;
+     align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  h2 .place{font-size:14px;font-style:italic;color:var(--ink-soft);letter-spacing:0}
+  h2 + .hair{border-top:1px solid var(--ink);margin-top:10px}
+
+  .person{margin:26px 0 4px;font-size:14px;font-style:italic;color:var(--ink-soft)}
+  .person:first-of-type{margin-top:22px}
+
+  .item{display:grid;grid-template-columns:minmax(0,1fr) 168px 104px 148px;
+        gap:20px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule-soft)}
+  .item:hover{background:linear-gradient(90deg,transparent,#00000005 12%,#00000005 88%,transparent)}
+  .name{font-size:16.5px;line-height:1.35;min-width:0}
+  .name .star{color:var(--accent);font-size:12px;vertical-align:super;margin-left:5px}
+  .name .sub{display:block;font-size:13px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+  .src{font-size:13px;min-width:0;overflow-wrap:anywhere}
+  .src a{color:var(--ink-soft);text-decoration-thickness:1px;text-underline-offset:3px}
+  .src a:hover{color:var(--ink)}
+  .src a.c{text-decoration-style:solid}
+  .src a.l{text-decoration-style:dashed}
+  .src a.u{text-decoration-style:dotted}
+  .src .none{color:#9c9482;font-style:italic}
+  .cost{font-size:15px;text-align:right;white-space:nowrap}
+
+  /* segmented control */
+  .pick{display:grid;grid-template-columns:repeat(3,1fr);justify-self:end;width:150px;
+    border:1px solid var(--rule);background:transparent}
+  .pick button{
+    font-family:var(--serif);font-size:12.5px;line-height:1;padding:7px 4px;border:0;text-align:center;
+    border-left:1px solid var(--rule);background:transparent;color:var(--ink-soft);
+    cursor:pointer;transition:background .12s ease,color .12s ease
+  }
+  .pick button:first-child{border-left:0}
+  .pick button:hover{background:#00000008;color:var(--ink)}
+  .pick button[aria-pressed="true"]{color:var(--paper)}
+  .pick button[data-r="yes"][aria-pressed="true"]{background:var(--ink)}
+  .pick button[data-r="maybe"][aria-pressed="true"]{background:var(--accent)}
+  .pick button[data-r="no"][aria-pressed="true"]{background:var(--ink-soft)}
+
+  /* footnote + footer */
+  .notes{margin:56px 0 0;padding-top:14px;border-top:2px solid var(--ink)}
+  .notes p{margin:0;max-width:62ch;font-size:13px;color:var(--ink-soft);font-style:italic}
+  .notes b{font-style:normal;font-weight:400;color:var(--ink)}
+
+  /* the parts the browser draws */
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--paper-edge)}
+  ::-webkit-scrollbar-thumb{background:#c9c0a9;border:2px solid var(--paper-edge)}
+  ::-webkit-scrollbar-thumb:hover{background:#b3a88d}
+  html{scrollbar-color:#c9c0a9 var(--paper-edge);scrollbar-width:thin}
+
+  footer{position:sticky;bottom:0;background:var(--paper);z-index:3;
+         box-shadow:0 -34px 20px -10px var(--paper),0 -8px 8px -8px #0000000a;
+         padding:30px 0 12px;margin-top:16px}
+  .bar{display:flex;align-items:center;gap:18px;border-top:1px solid var(--ink);padding-top:10px;
+       font-size:13px;color:var(--ink-soft)}
+  .bar .n{color:var(--ink)}
+  .bar button{margin-left:auto;font-family:var(--serif);font-size:13px;padding:6px 12px;
+    border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .bar button:hover{background:var(--ink);color:var(--paper)}
+
+  #out{position:fixed;left:0;right:0;bottom:0;height:220px;font-family:var(--serif);font-size:13px;
+       line-height:1.45;border:0;border-top:2px solid var(--ink);background:var(--paper);
+       color:var(--ink);padding:14px 18px;z-index:9;display:none}
+  #out.show{display:block}
+
+  @media (max-width:820px){
+    .sheet{padding:36px 20px 32px}
+    .masthead{flex-direction:column;gap:18px}
+    .tally{text-align:left;padding-top:0}
+    .tally b{display:inline;font-size:15px;margin-right:6px}
+    .item{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0}
+    .name{grid-column:1;grid-row:1;padding-right:4px}
+    .cost{grid-column:2;grid-row:1;text-align:right}
+    .src{grid-column:1;grid-row:2;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pick{grid-column:2;grid-row:2;width:138px;justify-self:end}
+    .pick button{font-size:12px;padding:6px 3px}
+  }
+  @media print{
+    body{background:#fff}
+    .sheet{padding:0;max-width:none}
+    .pick,footer,#out,.tally{display:none!important}
+    .item{break-inside:avoid;border-top:1px solid #ccc}
+    section{margin-top:28px}
+    .src a{text-decoration:none;color:#333}
+    .src a:after{content:" (" attr(href) ")";font-size:10px;color:#666;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="masthead">
+    <div>
+      <h1>Christmas 2026</h1>
+      <p class="deck">Eight people, three houses, one afternoon of passing parcels round Sandra and Malcolm's front room.</p>
+    </div>
+    <div class="tally"><b><span id="inCount">0</span> in</b><span id="prog">nothing decided</span></div>
+  </div>
+  <div class="rule-set"><hr><hr></div>
+
+  <div id="list"></div>
+
+  <div class="notes">
+    <p><b>†</b> the one I'd actually buy. A solid underline means the price was on the page when I checked it on 1 December;
+    a dashed one means the page loads but the price is set at checkout; a dotted one means the shop blocked the check,
+    so treat the figure as a guess until you click through.</p>
+  </div>
+
+  <footer>
+    <div class="bar">
+      <span><span class="n" id="summary">Nothing decided yet</span></span>
+      <button id="copy">Copy the list</button>
+    </div>
+  </footer>
+
+</div>
+
+<textarea id="out" spellcheck="false" aria-label="Copyable list"></textarea>
+
+<script>
+const HOUSES = [
+  {k:'a', name:'Sandra &amp; Malcolm', place:'Ipswich'},
+  {k:'b', name:'Alex, Arwen &amp; Hywel', place:'Ipswich'},
+  {k:'c', name:'Alison, Luke &amp; Ada', place:'here for Christmas'},
+  {k:'w', name:'Wildcards', place:'only if nothing above lands'}
+];
+
+const ITEMS = [
+  {id:'whisky', h:'a', who:'Malcolm', pick:1, n:'Lagavulin 16', p:'£72.95', s:'c',
+   l:'https://www.masterofmalt.com/whiskies/lagavulin/lagavulin-16-year-old-whisky/', t:'masterofmalt.com'},
+  {id:'drams', h:'a', who:'Malcolm', n:'Whisky tasting set', p:'~£35', s:'u',
+   l:'https://drinksbythedram.com/collections/whisky-tasting-sets', t:'drinksbythedram.com'},
+  {id:'grappa', h:'a', who:'Malcolm', n:'A good grappa', p:'~£45–55', s:'u',
+   l:'https://www.masterofmalt.com/grappa/', t:'masterofmalt.com'},
+  {id:'glasses', h:'a', who:'Malcolm', n:'Glencairn glass pair', p:'~£30–45', s:'l',
+   l:'https://glencairn.com/product-category/product-usage/whisky-glasses/', t:'glencairn.com'},
+  {id:'saw', h:'a', who:'Malcolm', n:'Japanese ryoba saw', p:'£30–45', s:'u',
+   l:'https://www.axminstertools.com/shokunin-japanese-double-edged-ryoba-saw-180mm-108543', t:'axminstertools.com'},
+  {id:'tortilla', h:'a', who:'Malcolm', n:'Tortilla press and masa', p:'~£35', s:'u',
+   l:'https://www.bakerybits.co.uk/cast-iron-heavy-duty-tortilla-press-20cm-8', t:'bakerybits.co.uk'},
+  {id:'mexcook', h:'a', who:'Malcolm', n:'Tu Casa Mi Casa', p:'~£30', s:'l',
+   l:'https://shop.broad-bean.com/product/books/tu-casa-mi-casa-mexican-recipes-for-the-home-cook-phaidon', t:'shop.broad-bean.com'},
+
+  {id:'jaipur', h:'a', who:'Sandra', pick:1, n:'Jaipur', p:'£14.70', s:'c',
+   l:'https://zatu.com/products/jaipur-2nd-edition', t:'zatu.com'},
+  {id:'jigsaw', h:'a', who:'Sandra', n:'Wentworth wooden jigsaw', p:'£33.50', s:'u',
+   l:'https://theyorkshirejigsawstore.co.uk/collections/wentworth', t:'yorkshirejigsawstore.co.uk'},
+  {id:'journal', h:'a', who:'Sandra', n:'A Christmas memory book', p:'~£25', s:'u',
+   l:'https://rachelellen.co.uk/products/christmas-memories-keepsake-journal-10-year', t:'rachelellen.co.uk'},
+  {id:'garden', h:'a', who:'Sandra', n:'Felco No.2 secateurs', p:'£70', s:'c',
+   l:'https://worldoffelco.co.uk/felco-model-2-original-secateurs', t:'worldoffelco.co.uk'},
+
+  {id:'sushi', h:'a', who:'Shared', pick:1, n:'Sushi Go Party!', p:'£18.90', s:'c',
+   l:'https://zatu.com/products/sushi-go-party-game', t:'zatu.com'},
+  {id:'codenames', h:'a', who:'Shared', n:'Codenames', p:'£18.99', s:'u',
+   l:'https://zatu.com/products/codenames', t:'zatu.com'},
+
+  {id:'spa', h:'b', who:'Alex', pick:1, n:'Spa voucher at Riverhills', p:'£60–80', s:'l',
+   l:'https://www.riverhills.co.uk/spa/gift-vouchers/', t:'riverhills.co.uk'},
+  {id:'alexbox', h:'b', who:'Alex', n:'A box of things that aren\u2019t for anyone else', p:'~£50', s:'u',
+   l:'https://www.next.co.uk/style/su447861/ae6689', t:'next.co.uk'},
+  {id:'pillow', h:'b', who:'Alex', n:'Silk pillowcase', p:'~£45–60', s:'u',
+   l:'https://silkworkslondon.com/collections/silk-pillowcases/products/mulberry-silk-pillowcase', t:'silkworkslondon.com'},
+  {id:'bookchoc', h:'b', who:'Alex', n:'A novel and good chocolate', p:'~£25', s:'u',
+   l:'https://waterstones.com/gift-cards/buy', t:'waterstones.com'},
+  {id:'lsocks2', h:'b', who:'Alex', n:'Merino socks and a candle', p:'~£45', s:'l',
+   l:'https://www.johnlewis.com/falke-soft-merino-wool-blend-socks/black/p110651187', t:'johnlewis.com'},
+
+  {id:'cookkit', h:'b', who:'Arwen', pick:1, n:'Cook-with-you kit', p:'~£25', s:'l',
+   l:'https://shop.broad-bean.com/product/books/the-silver-spoon-for-children-phaidon-press', t:'shop.broad-bean.com'},
+  {id:'honeypie', h:'b', who:'Arwen', n:'Glass or pottery workshop, with Alex', p:'~£60–80 for two', s:'l',
+   l:'https://honeypiehandmade.co.uk/', t:'honeypiehandmade.co.uk'},
+  {id:'posca', h:'b', who:'Arwen', n:'Posca paint pens, 24', p:'~£35–55', s:'l',
+   l:'https://www.hobbycraft.co.uk/uni-ball-posca-assorted-marker-pens-24-pack/6724111000.html', t:'hobbycraft.co.uk'},
+  {id:'instax', h:'b', who:'Arwen', n:'Instax Mini 12', p:'£69.99', s:'l',
+   l:'https://instax.com/mini12/', t:'instax.com'},
+
+  {id:'lego', h:'b', who:'Hywel', pick:1, n:'LEGO set', p:'~£30–60', s:'l',
+   l:'https://www.lego.com/en-gb/age/6-plus-years', t:'lego.com'},
+  {id:'gravitrax', h:'b', who:'Hywel', n:'GraviTrax starter set', p:'£43.99', s:'u',
+   l:'https://www.ravensburger.co.uk/en-GB/products/gravitrax/gravitrax-starter-sets', t:'ravensburger.co.uk'},
+  {id:'science', h:'b', who:'Hywel', n:'Electricity and magnetism kit', p:'~£30–40', s:'u',
+   l:'https://brightminds.co.uk/products/electricity-magnetism', t:'brightminds.co.uk'},
+  {id:'rc', h:'b', who:'Hywel', n:'RC stunt car', p:'~£30–40', s:'l',
+   l:'https://www.smythstoys.com/uk/en-gb/toys/construction-and-cars/radio-control-cars/remote-control-tumbling-stunt-car/p/236269', t:'smythstoys.com'},
+
+  {id:'hamper', h:'b', who:'All three', n:'A film-night box', p:'~£25–40', s:'l',
+   l:'https://joeandsephs.co.uk/popcorn-bundles/movie-night-gift-box', t:'joeandsephs.co.uk'},
+
+  {id:'dinner', h:'c', who:'Alison &amp; Luke', pick:1, n:'Dinner on us', p:'~£100', s:'l',
+   l:'https://salthouseharbour.giftpro.co.uk/vouchers/fish-chips-sips', t:'Salthouse Harbour'},
+  {id:'apron', h:'c', who:'Alison', n:'Linen apron, made in England', p:'from £19.99', s:'u',
+   l:'https://www.walkmilltextiles.co.uk/collections/kitchen-aprons', t:'walkmilltextiles.co.uk'},
+  {id:'oil', h:'c', who:'Alison', n:'Olive oil and balsamic set', p:'£40', s:'l',
+   l:'https://bayley-sage.co.uk/product/olive-oil-balsamic-gift-set', t:'bayley-sage.co.uk'},
+
+  {id:'foodbox', h:'c', who:'Luke', pick:1, n:'A British food box', p:'~£25'},
+  {id:'washbag', h:'c', who:'Luke', n:'A proper leather wash bag', p:'~£50', s:'u',
+   l:'https://sagebrown.co.uk/products/luxury-leather-wash-bag-navy', t:'sagebrown.co.uk'},
+  {id:'lsocks', h:'c', who:'Luke', n:'Merino socks', p:'£20 a pair', s:'l',
+   l:'https://www.johnlewis.com/falke-soft-merino-wool-blend-socks/black/p110651187', t:'johnlewis.com'},
+
+  {id:'ada', h:'c', who:'Ada', pick:1, n:'Stick Man, plus a small toy', p:'£7.99', s:'c',
+   l:'https://hewsonbooks.co.uk/product-page/stick-man-by-julia-donaldson', t:'hewsonbooks.co.uk'},
+  {id:'puzzle', h:'c', who:'Ada', n:'Wooden puzzle', p:'£22.99', s:'c',
+   l:'https://coolshop.co.uk/product/23HC6U', t:'coolshop.co.uk'},
+
+  {id:'nt', h:'w', who:'Sandra &amp; Malcolm', n:'National Trust membership, two', p:'~£9–12 a month', s:'l',
+   l:'https://www.nationaltrust.org.uk/join', t:'nationaltrust.org.uk'},
+  {id:'photobook', h:'w', who:'Sandra', n:'A photo book of the year', p:'~£30 to print', s:'l',
+   l:'https://fotobox.co.uk/photo-books', t:'fotobox.co.uk'}
+];
+
+const KEY='xmas26-design', S={};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+
+const el=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n;};
+const list=document.getElementById('list');
+
+HOUSES.forEach(house=>{
+  const items=ITEMS.filter(i=>i.h===house.k);
+  if(!items.length) return;
+  const sec=el('section');
+  sec.appendChild(el('h2',null,`<span>${house.name}</span><span class="place">${house.place}</span>`));
+  sec.appendChild(el('div','hair'));
+
+  let current=null;
+  items.forEach(i=>{
+    if(i.who!==current){ current=i.who; sec.appendChild(el('p','person',i.who)); }
+    const row=el('div','item');
+    row.dataset.id=i.id;
+    row.innerHTML =
+      `<div class="name">${i.n}${i.pick?'<span class="star" title="the one I would buy">†</span>':''}</div>
+       <div class="src">${i.l
+          ? `<a class="${i.s||'u'}" href="${i.l}" target="_blank" rel="noopener">${i.t}</a>`
+          : '<span class="none">no single product</span>'}</div>
+       <div class="cost">${i.p}</div>
+       <div class="pick" role="group" aria-label="Keep ${i.n.replace(/<[^>]+>/g,'')}?">
+         <button data-r="yes" aria-pressed="false">in</button>
+         <button data-r="maybe" aria-pressed="false">maybe</button>
+         <button data-r="no" aria-pressed="false">no</button>
+       </div>`;
+    sec.appendChild(row);
+  });
+  list.appendChild(sec);
+});
+
+function paint(row){
+  const v=S[row.dataset.id];
+  row.querySelectorAll('button[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(v===b.dataset.r)));
+}
+
+document.querySelectorAll('.item').forEach(row=>{
+  row.querySelectorAll('button[data-r]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(S[row.dataset.id]===b.dataset.r) delete S[row.dataset.id];
+      else S[row.dataset.id]=b.dataset.r;
+      paint(row); save();
+    });
+  });
+  paint(row);
+});
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(S));
+  const v=Object.values(S);
+  const yes=v.filter(x=>x==='yes').length, maybe=v.filter(x=>x==='maybe').length, no=v.filter(x=>x==='no').length;
+  document.getElementById('inCount').textContent=yes;
+  document.getElementById('prog').textContent = v.length
+    ? `${maybe} maybe · ${no} out · ${v.length} of ${ITEMS.length} decided`
+    : 'nothing decided';
+  document.getElementById('summary').textContent = v.length
+    ? `${yes} in, ${maybe} maybe, ${no} out`
+    : 'Nothing decided yet';
+}
+save();
+
+const plain=s=>String(s).replace(/&amp;/g,'&').replace(/&#8217;|&rsquo;/g,'\u2019').replace(/<[^>]+>/g,'');
+
+document.getElementById('copy').addEventListener('click',async()=>{
+  const lines=['Christmas 2026',''];
+  HOUSES.forEach(h=>{
+    const rows=ITEMS.filter(i=>i.h===h.k && S[i.id])
+      .map(i=>`  ${S[i.id]==='yes'?'in   ':S[i.id]==='maybe'?'maybe':'no   '} ${plain(i.n)} - ${i.p}${i.l?'  '+i.l:''}`);
+    if(rows.length) lines.push(plain(h.name), ...rows, '');
+  });
+  const text=lines.join('\n').trim()+'\n';
+  const btn=document.getElementById('copy'), box=document.getElementById('out');
+  try{
+    await navigator.clipboard.writeText(text);
+    btn.textContent='Copied';
+  }catch(err){
+    box.value=text; box.classList.add('show'); box.focus(); box.select();
+    box.onkeydown=e=>{ if(e.key==='Escape'){ box.classList.remove('show'); } };
+    btn.textContent='Select the text below';
+  }
+  setTimeout(()=>{ btn.textContent='Copy the list'; },2600);
+});
+</script>
+</body>
+</html>
