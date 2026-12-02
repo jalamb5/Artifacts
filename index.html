@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifacts — Justin Lamb</title>
+<meta name="description" content="Documents made in the course of work, each at a stable address.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#index">Skip to the index</a>
+
+<div class="page">
+
+  <header class="masthead">
+    <h1>Artifacts</h1>
+    <p class="standfirst">Documents made in the course of work — each one kept at a stable address, so a link once sent keeps working.</p>
+    <p class="colophon">
+      <span>Justin Lamb</span>
+      <span aria-hidden="true">·</span>
+      <span id="count">Loading…</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://justinlamb.org">justinlamb.org</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/jalamb5/Artifacts">source</a>
+    </p>
+  </header>
+
+  <main id="index">
+    <div class="colhead" id="colhead" aria-hidden="true">
+      <span>No.</span><span>Date</span><span>Document</span>
+    </div>
+
+    <ol class="sheet" id="sheet"></ol>
+
+    <p class="empty" id="empty" hidden>
+      <strong>Nothing published yet.</strong>
+      The first document to be pushed to the repo will appear here.
+    </p>
+
+    <p class="empty" id="failed" hidden>
+      <strong>The index didn’t load.</strong>
+      Open <a href="artifacts.json">artifacts.json</a> directly, or reload.
+    </p>
+    <noscript>
+      <p class="empty"><strong>This index needs JavaScript.</strong>
+      The documents themselves don’t — open <a href="artifacts.json">artifacts.json</a> for the list.</p>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <span>Made by Justin Lamb · <a href="https://justinlamb.org">justinlamb.org</a></span>
+    <span>Hosted on GitHub Pages</span>
+  </footer>
+
+</div>
+
+<script>
+(async () => {
+  const sheet = document.getElementById('sheet');
+  const count = document.getElementById('count');
+  const fmt = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  let data;
+  try {
+    const res = await fetch('artifacts.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    count.textContent = 'Index unavailable';
+    document.getElementById('colhead').hidden = true;
+    document.getElementById('failed').hidden = false;
+    return;
+  }
+
+  const items = (data.artifacts || [])
+    .slice()
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  count.textContent = items.length === 1 ? '1 document' : items.length + ' documents';
+  if (!items.length) {
+    document.getElementById('colhead').hidden = true;
+    document.getElementById('empty').hidden = false;
+    return;
+  }
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  sheet.innerHTML = items.map((it, i) => `
+    <li class="item" style="--i:${i}">
+      <a class="row" href="artifacts/${esc(it.slug)}/">
+        <span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <time class="date" datetime="${esc(it.date)}">${fmt.format(new Date(it.date + 'T12:00:00'))}</time>
+        <span class="body">
+          <span class="title">${esc(it.title)}</span>
+          ${it.summary ? `<span class="summary">${esc(it.summary)}</span>` : ''}
+          ${it.tags && it.tags.length ? `<span class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span>` : ''}
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>`).join('');
+})();
+</script>
+</body>
+</html>
