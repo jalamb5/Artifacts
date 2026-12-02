@@ -1,3 +1,13 @@
 {
-  "artifacts": []
+  "artifacts": [
+    {
+      "slug": "how-it-works",
+      "title": "How this hub works",
+      "date": "2026-12-02",
+      "summary": "What the artifact hub is, and how a document gets here.",
+      "tags": [
+        "reference"
+      ]
+    }
+  ]
 }

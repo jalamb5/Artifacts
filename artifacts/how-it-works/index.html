@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this hub works</title>
+<meta name="description" content="What the artifacts hub is, and how a document gets here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;800&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f7f2; --ink: #37392e; --muted: #5f6154;
+    --purple: #5e489b; --rule: rgba(55,57,46,.18); --tint: rgba(119,99,178,.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.62 "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc { max-width: 42rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 4.5rem) 1.5rem 5rem; }
+  a { color: var(--purple); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .back {
+    display: inline-block; margin-bottom: 2.5rem; font-size: .72rem; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+    color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 2px;
+  }
+  .back:hover { color: var(--purple); border-color: var(--purple); }
+  h1 {
+    margin: 0 0 .75rem; font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 800;
+    line-height: .98; letter-spacing: -.04em;
+  }
+  .lead { margin: 0 0 2.5rem; font-size: 1.1rem; color: var(--muted); max-width: 34ch; }
+  h2 {
+    margin: 2.75rem 0 .75rem; font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--purple);
+    padding-top: .9rem; border-top: 1px solid var(--rule);
+  }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+  ul { margin: 0 0 1rem; padding-left: 1.1rem; max-width: 62ch; }
+  li { margin-bottom: .45rem; }
+  code {
+    font-family: "Fira Mono", ui-monospace, Menlo, monospace; font-size: .855em;
+    background: var(--tint); padding: .1em .35em; border-radius: 2px;
+  }
+  pre {
+    margin: 0 0 1.25rem; padding: 1rem 1.1rem; overflow-x: auto;
+    background: var(--tint); border-left: 2px solid rgba(119,99,178,.45);
+    font-family: "Fira Mono", ui-monospace, Menlo, monospace;
+    font-size: .82rem; line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; font-size: 1em; }
+  .note {
+    margin: 0 0 1.25rem; padding: .9rem 1.1rem; border: 1px solid var(--rule);
+    font-size: .95rem; color: var(--muted); max-width: 62ch;
+  }
+  .note strong { color: var(--ink); font-weight: 600; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.25rem; border-top: 2px solid var(--ink);
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
+  }
+  :focus-visible { outline: 2px solid #7763b2; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="/Artifacts/">← All artifacts</a>
+
+  <h1>How this hub works</h1>
+  <p class="lead">One page listing every document I publish, and a permanent address for each one.</p>
+
+  <p>Documents made in the course of work — research notes, reviews, drafts worth keeping — get published here as single HTML files. No account, no service, no database: the files live in a public Git repository and GitHub Pages serves them. A link, once sent, keeps working.</p>
+
+  <h2>The addresses</h2>
+  <p>Each document owns a directory, so a document can bring its own images or files alongside it:</p>
+  <pre><code>https://jalamb5.github.io/Artifacts/                     the index
+https://jalamb5.github.io/Artifacts/artifacts/&lt;slug&gt;/  one document</code></pre>
+  <p>The slug comes from the document's filename and never changes once shared — updating a document replaces its contents in place rather than moving it.</p>
+
+  <h2>Publishing one</h2>
+  <p>A small script keeps the index and the files in step. It copies the document into place and writes the manifest entry the index reads:</p>
+  <pre><code>cd ~/repos/Artifacts
+python3 bin/publish.py drafts/notes.html \
+  --title "Interview notes" \
+  --summary "What twelve conversations said." \
+  --tags work,research
+
+git add -A &amp;&amp; git commit -m "Publish notes" &amp;&amp; git push</code></pre>
+  <p>Pushing is the deploy; Pages rebuilds within a minute. <code>bin/publish.py --list</code> shows what is published and where.</p>
+
+  <h2>Keeping one private</h2>
+  <p>Nothing is public until it is committed, so work stays in <code>drafts/</code> — ignored by Git — until it is meant to be shared. To take something back down:</p>
+  <pre><code>python3 bin/publish.py --unpublish &lt;slug&gt;
+git add -A &amp;&amp; git commit -m "Unpublish &lt;slug&gt;" &amp;&amp; git push</code></pre>
+  <p class="note"><strong>Worth knowing:</strong> a published page can be read by anyone with its address, and the index is kept out of search engines. The URL is unguessable-but-public, not private.</p>
+
+  <h2>Why this way</h2>
+  <ul>
+    <li>Every document is self-contained — its own type, colour, layout — so nothing here constrains what a document can look like.</li>
+    <li>There is no build step and no framework, so nothing rots between uses.</li>
+    <li>The repository is the archive: history, diffs and old versions come free.</li>
+  </ul>
+
+  <footer>
+    <span>Justin Lamb</span>
+    <span><a href="https://justinlamb.org">justinlamb.org</a></span>
+  </footer>
+</main>
+</body>
+</html>
